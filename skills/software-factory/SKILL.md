@@ -132,6 +132,8 @@ Run the approval protocol.
 
 ## Gate 3 — Program Design (the step everyone skips)
 
+Before designing, read and follow the installed `codebase-design` and `ponytail` skills.
+
 The decisions the agent would otherwise make silently mid-implementation. Template, saved as `03-program-design.md`:
 
 ```markdown
@@ -160,6 +162,8 @@ Run the approval protocol.
 
 First write the slice plan as `04-slices.md` — one line per slice, in build order — and run the approval protocol on it. Then build one slice at a time.
 
+Dispatch a worker to implement every slice. Every worker prompt must require the worker to read and follow the installed `ponytail` and `karpathy-guidelines` skills before implementation.
+
 Slice rules:
 
 - **Slice 1 is the tracer bullet:** a mocked/hardcoded endpoint and a stubbed UI (or curl-able response), wired end to end. It does almost nothing — but it runs, and the user can see it.
@@ -170,8 +174,9 @@ Slice rules:
 After **every** slice:
 
 1. Prove it works — run it, curl it, or browser-test it, and show the user the result.
-2. Check the slice off in `00-status.md`.
-3. Ask: "Continue to slice N+1, or re-steer?" If the trajectory is wrong, fix direction before adding more code.
+2. The orchestrator must dispatch a fresh reviewer for that slice. The reviewer prompt must identify the exact slice changes. It must require the reviewer to read and follow the installed `ponytail-review` skill. Resolve required findings before marking the slice complete.
+3. Check the slice off in `00-status.md`.
+4. Ask: "Continue to slice N+1, or re-steer?" If the trajectory is wrong, fix direction before adding more code.
 
 ## Standing rules (always on during the workflow)
 
