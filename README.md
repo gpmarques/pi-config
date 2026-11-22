@@ -14,7 +14,7 @@ Some extensions are big enough to live in their own repositories:
 - **[pi-observational-memory](https://github.com/elpapi42/pi-observational-memory)** — V3 branch-local observations/reflections with deterministic compaction
 - **[pi-web-access](https://github.com/nicobailon/pi-web-access)** — web search and content retrieval, replacing this catalogue's former local `web-search` and `web-fetch` extensions
 
-The active catalogue contains **three local extension implementations**, **five README-only external integration stubs**, **seven local skill implementations**, and **one README-only external skill stub**. Stub directories point to external projects rather than vendoring their code.
+The active catalogue contains **four local extension implementations**, **five README-only external integration stubs**, **seven local skill implementations**, and **one README-only external skill stub**. Stub directories point to external projects rather than vendoring their code.
 
 ## Copy an extension
 
@@ -30,7 +30,7 @@ Directory extension:
 cp -r extensions/prompt-snippets ~/.pi/agent/extensions/
 ```
 
-The three active local extensions have no extension-local package manifest or dependency-install step. External catalogue stubs are installed with the separately documented package or plugin command rather than copied from this repository.
+The three copyable local extensions have no extension-local package manifest or dependency-install step. The [`chart` package](extensions/chart/README.md) has its own dependency and install steps. External catalogue stubs are installed with the separately documented package or plugin command rather than copied from this repository.
 
 Then restart pi or run `/reload`.
 
@@ -62,6 +62,7 @@ Avoid cloning this repo directly into `~/.pi/agent` unless it is a fresh setup. 
 ### Extensions
 
 - `ask-user-question.ts` — the agent asks you a question through a UI popup; popups from different extensions serialize via a shared UI lock
+- [`chart/`](extensions/chart/README.md) — Codemode-only line charts as transparent PNG images styled for a dark terminal; one series, no legend or color controls; install as a package
 - `custom-header.ts` — the big capital Π header
 - `herdr-annotate/` — README-only external stub for pinned Herdr Annotate Lite; it is a Herdr plugin, not a Pi extension
 - `herdr-nvim/` — README-only external stub for the Herdr TUI sidebar and Neovim plugin; not a Pi package
@@ -87,7 +88,7 @@ Avoid cloning this repo directly into `~/.pi/agent` unless it is a fresh setup. 
 
 ## Dependencies
 
-The three local extensions have no extension-local package manifests or nested npm setup. README-only stubs have no local runtime dependencies because their implementations and setup remain external. The Herdr Annotate Lite integration requires Herdr 0.8.0 or later and Bun; Linux clipboard support also requires `wl-clipboard`, `xclip`, or `xsel`. Effective HTML is installed as a pinned Pi package and has no runtime service or account requirement.
+The three copyable local extensions have no extension-local package manifests or nested npm setup. The [`chart` package](extensions/chart/README.md) requires Node 24 or later, a compatible Pi runtime (tested with 1.6.0), and its pinned MPL dependency. Follow its README for installation and tests. README-only stubs have no local runtime dependencies because their implementations and setup remain external. The Herdr Annotate Lite integration requires Herdr 0.8.0 or later and Bun; Linux clipboard support also requires `wl-clipboard`, `xclip`, or `xsel`. Effective HTML is installed as a pinned Pi package and has no runtime service or account requirement.
 
 The external [`herdr-nvim` integration](extensions/herdr-nvim/README.md) requires Herdr TUI 0.7.5 or later and Neovim 0.10 or later. It does not install either tool.
 
