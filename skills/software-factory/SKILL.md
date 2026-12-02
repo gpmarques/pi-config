@@ -162,7 +162,7 @@ Run the approval protocol.
 
 First write the slice plan as `04-slices.md` — one line per slice, in build order — and run the approval protocol on it. Then build one slice at a time.
 
-Dispatch a worker to implement every slice. Every worker prompt must require the worker to read and follow the installed `ponytail` and `karpathy-guidelines` skills before implementation.
+Dispatch a worker to implement every slice. Every worker prompt must require the worker to read and follow the installed `ponytail` and `karpathy-guidelines` skills before implementation, and must include the `craft` handoff (user need, pruned plan, tool choices, constraints, and intentional exclusions).
 
 Slice rules:
 
@@ -174,11 +174,13 @@ Slice rules:
 After **every** slice:
 
 1. Prove it works — run it, curl it, or browser-test it, and show the user the result.
-2. The orchestrator must dispatch a fresh reviewer for that slice. The reviewer prompt must identify the exact slice changes. It must require the reviewer to read and follow the installed `ponytail-review` skill. Resolve required findings before marking the slice complete.
+2. The orchestrator must dispatch a fresh reviewer for that slice. The reviewer prompt must identify the exact slice changes, include the `craft` handoff, and require the reviewer to read and follow the installed `ponytail-review` skill while checking adherence to the domain standards and constraints. Resolve required findings before marking the slice complete.
 3. Check the slice off in `00-status.md`.
 4. Ask: "Continue to slice N+1, or re-steer?" If the trajectory is wrong, fix direction before adding more code.
 
 ## Standing rules (always on during the workflow)
+
+- **Apply craft inside the gates.** Read and follow the installed `craft` skill without adding a separate plan or extra stops: record domains and intentional exclusions in Gate 1, inspect raw input semantics and record tool choices and prohibitive constraints in Gate 2, prune to a minimum error surface in Gate 3, and enforce execution finesse across Gate 4 slices.
 
 - **Compact at every boundary.** At the end of every gate and every slice, make sure the docs contain everything decided — nothing important may exist only in chat. Tell the user this is a safe point to start a fresh session; a new session must be able to continue from the docs alone (see the resume rule). If the harness warns that context is running low, compact immediately, wherever you are.
 - **Keep diffs reviewable.** Small slices. If the user hasn't looked at code in a long stretch, nudge them at a slice boundary — losing touch with the codebase costs weeks, exactly when the agent hits a bug it can't solve.

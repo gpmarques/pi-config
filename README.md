@@ -14,7 +14,7 @@ Some extensions are big enough to live in their own repositories:
 - **[pi-observational-memory](https://github.com/elpapi42/pi-observational-memory)** — V3 branch-local observations/reflections with deterministic compaction
 - **[pi-web-access](https://github.com/nicobailon/pi-web-access)** — web search and content retrieval, replacing this catalogue's former local `web-search` and `web-fetch` extensions
 
-The active catalogue contains **four local extension implementations**, **five README-only external integration stubs**, **seven local skill implementations**, and **one README-only external skill stub**. Stub directories point to external projects rather than vendoring their code.
+The active catalogue contains **four local extension implementations**, **five README-only external integration stubs**, **eight local skill implementations**, and **one README-only external skill stub**. Stub directories point to external projects rather than vendoring their code.
 
 ## Copy an extension
 
@@ -74,6 +74,7 @@ Avoid cloning this repo directly into `~/.pi/agent` unless it is a fresh setup. 
 ### Skills
 
 - `analyze-sessions/` — Python scripts to query past pi sessions: cost rollups, prompt-pattern mining, session rendering
+- [`craft/`](skills/craft/SKILL.md) — cross-domain constraint, input-semantics, minimum error surface, and execution-finesse discipline that runs directly or inside an active workflow's gates
 - `effective-html/` — README-only external stub for a pinned Pi package providing six standalone HTML artifact skills
 - `pdf-reader/` — read PDFs (lecture notes, papers) into the context
 - [`session-retrospective/`](skills/session-retrospective/SKILL.md) — a bounded, evidence-based closure routine that carries approved general lessons through implementation and verification
